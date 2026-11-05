@@ -5,6 +5,15 @@ This tutorial walks through the circular coded target workflow in
 It uses a panel with known 3D target coordinates and a set of images to detect
 targets, estimate image exterior orientations, and adjust a two-camera block.
 
+<p align="center">
+  <img src="https://github.com/micmac-V2/MMVII-UseCaseDataSet/blob/main/results/Circular-Coded-Targets/043_0005_Scaled.jpg"
+       alt="Circular Coded Target, image 043_0005_Scaled"
+       width="300";">
+  <img src="https://github.com/micmac-V2/MMVII-UseCaseDataSet/blob/main/results/Circular-Coded-Targets/671_0005_Scaled.jpg"
+       alt="Circular Coded Target, image 671_0005_Scaled"
+       width="300";">
+</p>
+
 The commands and parameter values below follow the repository script
 [`cmds_Circular-Coded-Targets.sh`](https://github.com/micmac-V2/MMVII-UseCaseDataSet/blob/main/Circular-Coded-Targets/cmds_Circular-Coded-Targets.sh).
 This page explains each stage of the workflow.
