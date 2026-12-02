@@ -42,8 +42,6 @@ fi
 
 ## Introduction
 
-### Constraints
-
 MMVII global adjustment can combine many sorts of constraints:
 
  * classical photogrammetry with tie points and GCPs
