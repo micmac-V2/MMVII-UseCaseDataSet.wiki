@@ -19,6 +19,8 @@ The list of available tutorials is given below:
 | [Circular Coded Targets](https://github.com/micmac-V2/MMVII-UseCaseDataSet/wiki/Circular-Coded-Targets) | Images from two cameras of a calibration panel with coded and uncoded circular targets whose 3D coordinates are known. The workflow detects targets, estimates image poses, refines them with bundle adjustment, and estimates the camera block. |
 | [Aerial-Satellite](https://github.com/micmac-V2/MMVII-UseCaseDataSet/wiki/Aerial-and-Satellite-Hybrid-Adjustment) | A hybrid dataset containing aerial and satellite images of the same scene. It demonstrates a global bundle adjustment combining perspective aerial cameras and pushbroom satellite cameras. |
 | [TopoMini](https://github.com/micmac-V2/MMVII-UseCaseDataSet/wiki/TopoMini) | A minimal example of a topometric network adjustment using angular and distance observations and approximate coordinates. |
+| [Mix-TLS-Photo-Survey](https://github.com/micmac-V2/MMVII-UseCaseDataSet/wiki/MixTLSPhotSurvey) | An example of global adjustment between terrestrial laser scanning, photogrammetry and geodetic survey. |
+
 
 ## Getting started
 
