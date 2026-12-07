@@ -6,7 +6,7 @@ using the [`Staircase`](https://github.com/micmac-V2/MMVII-UseCaseDataSet/tree/m
 dataset.
 
 The commands in this tutorial follow the repository script
-[`cmds_Ramses.sh`](https://github.com/micmac-V2/MMVII-UseCaseDataSet/blob/main/Staircase/cmds_Ramses.sh).
+[`cmds_combi.sh`](https://github.com/micmac-V2/MMVII-UseCaseDataSet/blob/main/Staircase/cmds_combi.sh).
 This page describes the main processing steps.
 
 ## What you will learn
