@@ -146,7 +146,7 @@ First, we import the e57 files: `LE03.e57` as scan `a` of station `LE03`, `LE04.
 MMVII ImportTLS LE03.e57 LE03 a
 MMVII ImportTLS LE04.e57 LE04 a
 ```
-This step creates the scans rasters, that can be found in `MMVII-PhgrProj/StaticLidarRasters`, and Id image files, `LE03-a.tsl.gif` and `LE04-a.tsl.gif` for future reference to these scans.
+This step creates the scans rasters, that can be found in `MMVII-PhgrProj/TLSRasters`, and Id image files, `LE03-a.tsl.gif` and `LE04-a.tsl.gif` for future reference to these scans.
 
 
 Then detect the targets on the scans:
@@ -169,10 +169,10 @@ The poses are saved in `MMVII-PhgrProj/Ori/Init/`, and debug images showing sele
 
 We can make a scan-to-scan fine registration with OriBundleAdj:
 ```
-MMVII OriBundleAdj '.*.tsl.gif' Init AdjScans LidarLidar=['.*',1,0.10,0.002,10,[Lin,[3]],[Lin,[2]]] PatFzOrient='LE03.*' PatFzCenters='LE03.*'
+MMVII OriBundleAdj '.*.tsl.gif' Init AdjScans TLSTLS=['.*',1,[0.10,0.002],,[Lin,[3]],[Lin,[2]]] PatFzOrient='LE03.*' PatFzCenters='LE03.*'
 ```
 Here the pictures used are the scans as gif files, the initial poses are in Init and the adjusted poses are in AdjScans.
-The constraints are TLS coregistration (`LidarLidar`), with the parameters: `'.*'` to use all the scans, `1` is the weight factor, `0.10, 0.002` the initial and final thresholds on distance residuals in meters, `10` the normal direction tolerance in degree, `[Lin,[3]]` the weighter function for distance residual, `[Lin,[2]]` the weighter function for normal directon residual.
+The constraints are TLS coregistration (`TLSTLS`), with the parameters: `'.*'` to use all the scans, `1` is the weight factor, `[0.10,0.002]` the initial and final thresholds on distance residuals in meters, `,,` the initial and final normal direction tolerance in degree are not given (default `[15,15]`), `[Lin,[3]]` the weighter function for distance residual, `[Lin,[2]]` the weighter function for normal direction residual.
 One scan has to be fixed in pose (translation and rotation) for the computation to be doable, we chose `LE03`.
 
 The scans in their final pose can be exported as a ply point cloud:
@@ -189,10 +189,10 @@ We subsample the scans by `2^6` to have a lighter output file.
 With the GCP coordinates initialized and the cameras and scans poses initialized in `Init`, we can make a global adjustment with all these constraints.
 
 ```
-MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjMix TopoDirIn=Survey AddTieP=[TPv1,1,1,100] LidarLidar=['.*',1,0.10,0.002,10,[Lin,[3]],[Lin,[2]]]  GCP2D=[Std,1] GCP3D=[SurveyGCPs,1] TLSPhotoTieP=[1,0.002,0.002,[Lin,[3]]] 
+OriBundleAdj '.*(.JPG|.gif)' Init AdjMix TopoDirIn=Survey AddTieP=[TPv1,1,1,100] TLSTLS=['.*',1,[0.10,0.002],,[Lin,[3]],[Lin,[2]]]  GCP2D=[Std,1] GCP3D=[SurveyGCPs,1] TLSPhotoTieP=['.*',1,[0.002,0.002],[Lin,[3]]]
 ```
 
-The new parameter `TLSPhotoTieP` is used to adjust the tie points from photos on the scans. Its parameters are: `1` is the weight factor, `0.002, 0.002` the initial and final threshold on distance residual, `[Lin,[3]]` is the weighter function on distance residual.
+The new parameter `TLSPhotoTieP` is used to adjust the tie points from photos on the scans. Its parameters are: `'.*'` to use all the scans, `1` is the weight factor, `[0.002,0.002]` the initial and final threshold on distance residual, `[Lin,[3]]` is the weighter function on distance residual.
 
 We can compare the poses between orientations:
 ```
@@ -200,18 +200,18 @@ MMVII ReportPoseCmp ".*(.JPG|.gif)" Init AdjMix Verbose=1
 ```
 
 An other way to adjust lidar and photo is via photometry: scan patches projected on pictures should correspond to matching sub-images.
-We try to hold everythong just with those constraints. Pictures should stitch scans together. We just fix one scan, to avoid using GCPs.
+We try to hold everything just with those constraints. Pictures should stitch scans together. We just fix one scan, to avoid using GCPs.
 ```
-MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjPhotometry LidarPhoto=[Correl,'.*',1] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 UC_UK=[]
+MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjPhotometry TLSPhotometry=[Correl,'.*',1] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 UC_UK=[]
 ```
-With `LidarPhoto`, the camera calibration can not be used. Adding tie points would make calibration estimation possible.
-The `LidarPhoto` parameters are: `Correl` is the matching method, here, normalized correlation. `'.*'` is the pattern to choose scans, and `1` the sigma factor.
+With `TLSPhotometry`, the camera calibration can not be used. Adding tie points would make calibration estimation possible.
+The `TLSPhotometry` parameters are: `Correl` is the matching method, here, normalized correlation. `'.*'` is the pattern to choose scans, and `1` the sigma factor.
 
 To check that the constraints are sufficient, we compute the system conditioning number (that should not be too heigh, > 10^10 is very suspicious). We also compute the unknowns uncertainty with `UC_UK`. The results can be found in `MMVII-PhgrProj/Reports/OriBundleAdj/Init_AdjPhotometry/BundleUK.cs`.
 
 We can compare with a compensation with the same minimal constraints based on tie points:
 ```
-MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjTieP AddTieP=[TPv1,1,1,100] LidarLidar=['.*',1,0.10,0.002,10,[Lin,[3]],[Lin,[2]]] TLSPhotoTieP=[1,0.002,0.002,[Lin,[3]]] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 UC_UK=[]
+MMVII OriBundleAdj '.*(.JPG|.gif)' Init AdjTieP AddTieP=[TPv1,1,1,100] TLSTLS=['.*',1,[0.10,0.002],,[Lin,[3]],[Lin,[2]]] TLSPhotoTieP=['.*',1,[0.002,0.002],[Lin,[3]]] PatFzOrient='LE03.*' PatFzCenters='LE03.*' PPFzCal='.*' Cond=1 UC_UK=[]
 ```
 Here we could have optimized the calibration, but we try to have the same condition as for photometric constraints.
  
