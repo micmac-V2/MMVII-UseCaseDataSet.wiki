@@ -106,11 +106,11 @@ MMVII OriPoseEstimRelGlob 'FG0A040[5678].*.JPG' Rel Calib  InMulTieP=TPv1
 
 We make an initial poses set named `Rel` from relative poses:
 ```
-MMVII OriPoseEstimGlobHierarchical "FG0A040[5678].*.JPG" Rel Calib Rel
+MMVII OriPoseEstimGlobHierarchical 'FG0A040[5678].*.JPG' Rel Calib Rel
 ```
 We make an adjustment to improve calibration and create `RelAdj` poses.
 ```
-MMVII OriBundleAdj "FG0A040[5678].*.JPG" Rel RelAdj AddTieP=[TPv1,1,1,100]
+MMVII OriBundleAdj 'FG0A040[5678].*.JPG' Rel RelAdj AddTieP=[TPv1,1,1,100]
 ```
 The tie points parameters are: `TPv1` the multi-tie points directory, `1` the weight factor, `1` the attenuation factor, `100` the threshold in pixels to remove wrong tie points.
 
@@ -118,23 +118,23 @@ Here the gauge is not fixed, but OriBundleAdj detects it and add constraints to 
 
 To orientate the relative poses on survey, we need to extract targets:
 ```
-MMVII CodedTargetCheckBoardExtract ".*.JPG" input_data/IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV=J
+MMVII CodedTargetCheckBoardExtract '.*.JPG' input_data/IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV=J
 ```
 
 We can then make a 7-parameter rigid transformation on the GCPs from survey, to make `Init` poses:
 ```
-MMVII GCPAbsOri "FG0A040[5678].*.JPG" RelAdj Std SurveyGCPs Init
+MMVII GCPAbsOri 'FG0A040[5678].*.JPG' RelAdj Std SurveyGCPs Init
 ```
 
 Compute report on GCP projection:
 ```
-MMVII ReportGCP "FG0A0(2.|3.|4[0-4]).*.JPG" SurveyGCPs Std Init
+MMVII ReportGCP 'FG0A0(2.|3.|4[0-4]).*.JPG' SurveyGCPs Std Init
 ```
 The results are in files such as `MMVII-PhgrProj/Reports/ReportGCP/Init_Mes-SurveyGCPs-Std/Detail.csv`.
 
 And we can create a ply file with camera poses and tie points:
 ```
-MMVII VisuPose3D "FG0A0(2.|3.|4[0-4]).*.JPG" Init InMulTieP=TPv1 CamScale=0.03
+MMVII VisuPose3D 'FG0A0(2.|3.|4[0-4]).*.JPG' Init InMulTieP=TPv1 CamScale=0.03
 ```
 
 
@@ -151,9 +151,9 @@ This step creates the scans rasters, that can be found in `MMVII-PhgrProj/TLSRas
 
 Then detect the targets on the scans:
 ```
-MMVII CodedTargetCheckBoardExtract "LE..-a.tsl.gif" input_data/IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV='J' ModeDist=PlaneEstim
+MMVII CodedTargetCheckBoardExtract 'LE..-a.tsl.gif' input_data/IGNIndoor_Nbb14_Freq2_Hamm3_Run4_4_SpecEncoding_FullSpecif.xml StrV='J' ModeDist=PlaneEstim
 ```
-We refer to the scans with the regular expression `LE..-a.tsl.gif`. We give the coded targets encoding specification xml file.
+We refer to the scans with the regular expression `'LE..-a.tsl.gif'`. We give the coded targets encoding specification xml file.
 We ask for debugging images in `MMVII-PhgrProj/VISU/CodedTargetCheckBoardExtract/Glob-*.tsl.jpg` with `StrV='J'`.
 With TLS scans we can measure the target distance. Here we choose to measure the target distance via plane estimation.
 As we give no 2D measurment name, they will be saved in `Std`.
@@ -166,6 +166,8 @@ MMVII InitTLS LE04-a.tsl.gif Init GCP3D=SurveyGCPs GCP2D=Std
 ```
 
 The poses are saved in `MMVII-PhgrProj/Ori/Init/`, and debug images showing selected computation patches can be found in `MMVII-PhgrProj/VISU/InitTLS/`.
+
+Other TLS pose initialization are available (see `InitTLS` help): from a *Comp3D* file, from a 4x4 matrix, from the pose read in the original point cloud file or the Id pose.
 
 We can make a scan-to-scan fine registration with OriBundleAdj:
 ```
