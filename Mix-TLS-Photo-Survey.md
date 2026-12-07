@@ -167,7 +167,7 @@ MMVII InitTLS LE04-a.tsl.gif Init GCP3D=SurveyGCPs GCP2D=Std
 
 The poses are saved in `MMVII-PhgrProj/Ori/Init/`, and debug images showing selected computation patches can be found in `MMVII-PhgrProj/VISU/InitTLS/`.
 
-Other TLS pose initialization are available (see `InitTLS` help): from a *Comp3D* file, from a 4x4 matrix, from the pose read in the original point cloud file or the Id pose.
+Other TLS pose initialization methods are available (see `InitTLS` help): from a *Comp3D* file, from a 4x4 matrix, from the pose read in the original point cloud file or the Id pose.
 
 We can make a scan-to-scan fine registration with OriBundleAdj:
 ```
@@ -198,7 +198,7 @@ The new parameter `TLSPhotoTieP` is used to adjust the tie points from photos on
 
 We can compare the poses between orientations:
 ```
-MMVII ReportPoseCmp ".*(.JPG|.gif)" Init AdjMix Verbose=1
+MMVII ReportPoseCmp '.*(.JPG|.gif)' Init AdjMix Verbose=1
 ```
 
 An other way to adjust lidar and photo is via photometry: scan patches projected on pictures should correspond to matching sub-images.
